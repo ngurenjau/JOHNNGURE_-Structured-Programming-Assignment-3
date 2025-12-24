@@ -1,0 +1,55 @@
+(1) Difference between a normal variable and a pointer
+A normal variable stores the actual data value such as an integer, float, or character. It accesses
+its value directly in memory. The value is read by using the variable name and is modified by
+assigning a new value to the same variable. For example, int x = 10; means that x directly holds
+the value 10.
+A pointer variable stores the memory address of another variable rather than the actual value.
+It accesses data indirectly through the stored address. The value is read by dereferencing the
+pointer using the * operator, and the value is modified by dereferencing and assigning a new
+value. For example, int *ptr = &x; means that ptr stores the address of x.
+(2) Declaration, definition, and operators
+a) Normal variable
+A normal variable is declared by writing the data type followed by the variable name, for
+example int x.
+b) Pointer variable
+A pointer variable is declared by writing the data type followed by an asterisk and the variable
+name, for example int *ptr;.
+c) Operators
+1. Address-of operator (&): used to obtain the memory address of a variable.
+2. Dereference operator (*): used to access the value stored at a given memory address.
+(3) Dereferencing a pointer
+Dereferencing a pointer means accessing or changing the value stored in the memory location
+that the pointer refers to.
+(4) Pointer use cases compared to normal variables
+Pointers are mainly used in the following situations:
+a) Dynamic memory allocation during program execution.
+b) Working with large data structures to avoid unnecessary copying.
+c) Passing arguments to functions in order to modify original variables, avoid copying large data,
+and implement data structures such as linked lists and trees.
+(5) Limitations and risks of pointers
+Common risks associated with pointers include:
+a) Dangling pointers, which point to memory that has already been deallocated.
+b) Memory leaks, which occur when allocated memory is not freed.
+c) Null pointer dereferencing, which happens when a NULL pointer is accessed.
+d) Wild pointers, which are pointers that have not been initialized.
+e) Buffer overflow, which occurs when data is written beyond the allocated memory space.
+These risks can be reduced by:
+1. Always initializing pointers before use.
+2. Checking for NULL before dereferencing a pointer.
+3. Using free() for every malloc().
+4. Avoiding returning pointers to local variables.
+(6) Call by value and call by reference
+In call by value, a function receives a copy of the variable’s data. Any changes made inside the
+function do not affect the original variable.
+In call by reference, a function receives the address of the variable through a pointer. This allows
+the function to modify the original variable.
+(7) Practical scenarios
+a) When call by value is preferred
+1. When working with small data types such as int, char, and float.
+2. When the original variable should not be changed.
+3. When performing simple calculations such as mathematical operations.
+b) When call by reference is preferred
+1. When working with large structures or objects.
+2. When the original data needs to be modified.
+3. When multiple values need to be returned from a function.
+4. When performing operations on arrays.
